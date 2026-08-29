@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gautam Marathe | Automation Test Engineer Portfolio</title>
+    <!-- FontAwesome Icons & Devicons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fcfbf7;
+            --text-color: #1e293b;
+            --card-bg: #ffffff;
+            --card-border: #e2e8f0;
+            --heading-color: #0f172a;
+            --subheading-color: #475569;
+            --primary-color: #2563eb;
+            --nav-bg: #ffffff;
+            --contact-bg: #0f172a;
+            --contact-card: #1e293b;
+            --btn-hover-bg: rgba(37, 99, 235, 0.1);
+            --modal-bg: #ffffff;
+            --footer-bg: #0b1120;
+            --footer-text: #94a3b8;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #090d16;
+            --text-color: #cbd5e1;
+            --card-bg: #111827;
+            --card-border: #1f2937;
+            --heading-color: #f8fafc;
+            --subheading-color: #94a3b8;
+            --primary-color: #38bdf8;
+            --nav-bg: #0f172a;
+            --contact-bg: #111827;
+            --contact-card: #1f2937;
+            --btn-hover-bg: rgba(56, 189, 248, 0.1);
+            --modal-bg: #1e293b;
+            --footer-bg: #050811;
+            --footer-text: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; transition: background-color 0.3s, color 0.3s; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.7; position: relative; }
+        
+        /* Navigation Bar */
+        navbar { background: var(--nav-bg); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--heading-color); text-decoration: none; }
+        .logo span { color: var(--primary-color); }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-links { display: flex; gap: 25px; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--subheading-color); font-weight: 600; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--primary-color); }
+        
+        .icon-btn { background: transparent; border: 1px solid var(--card-border); color: var(--heading-color); font-size: 1.2rem; cursor: pointer; padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .icon-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+        .menu-toggle { display: none; }
+
+        /* Header & Hero Section */
+        header { background: var(--card-bg); padding: 60px 20px 50px; text-align: center; border-bottom: 1px solid var(--card-border); }
+        h1 { font-size: 2.8rem; color: var(--heading-color); font-weight: 800; line-height: 1.2; }
+        h2 { font-size: 1.3rem; color: var(--primary-color); margin-top: 12px; font-weight: 600; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        .cta-buttons { display: flex; justify-content: center; gap: 18px; margin-top: 30px; flex-wrap: wrap; }
+        .btn-action { display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px; border-radius: 8px; border: 2px solid var(--primary-color); color: var(--primary-color); text-decoration: none; font-weight: 700; font-size: 1rem; transition: all 0.3s ease; background: transparent; cursor: pointer; }
+        .btn-action:hover { background: var(--btn-hover-bg); transform: translateY(-3px); }
+        .btn-action i { font-size: 1.1rem; }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        
+        /* Red Glowing LED Bar for Section Titles */
+        .section-title { 
+            font-size: 2rem; 
+            border-left: 5px solid #ff2a2a; 
+            padding-left: 15px; 
+            margin-top: 40px; 
+            margin-bottom: 25px; 
+            color: var(--heading-color); 
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: -8px 0px 15px -2px rgba(255, 42, 42, 0.7);
+            border-radius: 4px 0 0 4px;
+            filter: drop-shadow(0px 0px 6px rgba(255, 0, 0, 0.8));
+        }
+        .section-title-wrapper { display: block; width: 100%; }
+
+        /* About Me */
+        .about-card { background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 30px; }
+        .about-text { font-size: 1.1rem; color: var(--text-color); margin-bottom: 18px; line-height: 1.8; }
+        .highlight { color: var(--primary-color); font-weight: 700; }
+
+        /* Skills Grid */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 18px; margin-bottom: 30px; }
+        .skill-card { background: var(--card-bg); padding: 18px; border-radius: 12px; border: 1px solid var(--card-border); text-align: center; }
+        .skill-card i { font-size: 2.4rem; display: block; margin-bottom: 8px; }
+        .skill-card span { font-size: 0.9rem; color: var(--text-color); font-weight: 600; }
+
+        /* Experience Cards */
+        .card { background: var(--card-bg); padding: 25px; border-radius: 12px; margin-bottom: 22px; border: 1px solid var(--card-border); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 8px; }
+        .card h3 { color: var(--heading-color); font-size: 1.25rem; font-weight: 700; }
+        
+        .company-logo-badge { background: #ffffff; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0f172a; box-shadow: 0 2px 4px rgba(0,0,0,0.02); min-height: 38px; }
+        .company-logo-badge img { max-height: 28px; width: auto; object-fit: contain; }
+
+        .card .company { color: var(--primary-color); font-size: 0.95rem; margin-bottom: 12px; font-weight: 600; }
+        .card .company a { color: var(--primary-color); text-decoration: none; }
+        ul { margin-left: 20px; color: var(--subheading-color); }
+        li { margin-bottom: 8px; }
+
+        /* Get In Touch Banner */
+        .get-in-touch-box { background: var(--card-bg); border: 1px solid var(--card-border); padding: 50px 30px; border-radius: 16px; text-align: center; margin-top: 50px; margin-bottom: 50px; }
+        .get-in-touch-box .subtitle { color: var(--primary-color); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 8px; }
+        .get-in-touch-box h3 { font-size: 2.5rem; color: var(--heading-color); font-weight: 800; margin-bottom: 15px; }
+        .get-in-touch-box p { color: var(--subheading-color); max-width: 600px; margin: 0 auto 30px; font-size: 1.05rem; }
+        .say-hello-btn { padding: 14px 36px; font-size: 1.1rem; border-radius: 8px; background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .say-hello-btn:hover { background: var(--primary-color); color: #ffffff; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+
+        /* Modal / Popup Styling */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { background: var(--modal-bg); border: 1px solid var(--card-border); width: 100%; max-width: 480px; border-radius: 16px; padding: 30px; position: relative; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); animation: popup 0.3s ease; }
+        @keyframes popup { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-modal { position: absolute; top: 18px; right: 20px; background: transparent; border: none; font-size: 1.4rem; color: var(--subheading-color); cursor: pointer; }
+        .close-modal:hover { color: var(--primary-color); }
+        .modal-card h4 { font-size: 1.5rem; color: var(--heading-color); margin-bottom: 8px; text-align: center; font-weight: 700; }
+        .modal-card p { color: var(--subheading-color); text-align: center; font-size: 0.95rem; margin-bottom: 25px; }
+        
+        .contact-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .contact-opt-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 10px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); text-decoration: none; color: var(--heading-color); font-weight: 600; font-size: 0.95rem; transition: all 0.2s ease; }
+        .contact-opt-btn i { font-size: 1.8rem; }
+        .contact-opt-btn:hover { transform: translateY(-4px); border-color: var(--primary-color); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        
+        .opt-email i { color: #ea4335; }
+        .opt-whatsapp i { color: #25d366; }
+        .opt-linkedin i { color: #0a66c2; }
+        .opt-phone i { color: #34a853; }
+
+        /* 2-Column Contact Section */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; background: var(--contact-bg); padding: 35px; border-radius: 16px; color: #ffffff; }
+        .contact-info h3 { font-size: 1.5rem; margin-bottom: 10px; color: #ffffff; }
+        .contact-info p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 25px; }
+        .info-card { background: var(--contact-card); padding: 16px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #334155; display: flex; align-items: center; gap: 15px; }
+        .info-card i { font-size: 1.3rem; color: #38bdf8; background: rgba(56, 189, 248, 0.1); padding: 12px; border-radius: 8px; }
+        .info-card-text p { font-size: 0.8rem; color: #94a3b8; }
+        .info-card-text h5 { font-size: 0.95rem; color: #f8fafc; font-weight: 600; }
+
+        .follow-inside-box { margin-top: 25px; padding-top: 20px; border-top: 1px solid #334155; }
+        .follow-inside-box h4 { color: #f8fafc; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; }
+        .follow-container { display: flex; gap: 15px; align-items: center; }
+        .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; text-decoration: none; font-size: 1.4rem; color: #ffffff; transition: 0.3s; }
+        .btn-linkedin { background: #0a66c2; }
+        .btn-whatsapp { background: #25d366; }
+        .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .social-btn:hover { transform: translateY(-5px); }
+
+        .contact-form-ui { display: flex; flex-direction: column; gap: 15px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group-ui { display: flex; flex-direction: column; gap: 5px; }
+        .form-group-ui label { font-size: 0.8rem; font-weight: 700; color: #94a3b8; }
+        .form-group-ui input, .form-group-ui textarea { background: var(--contact-card); border: 1px solid #334155; border-radius: 8px; padding: 12px; color: #ffffff; font-size: 0.95rem; }
+        .send-btn { background: #2563eb; color: #ffffff; border: none; padding: 14px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 1rem; margin-top: 5px; }
+
+        /* Footer Section */
+        footer { background: var(--footer-bg); padding: 35px 20px; text-align: center; border-top: 1px solid var(--card-border); margin-top: 60px; position: relative; }
+        .footer-content { max-width: 1000px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+        .footer-text { font-family: 'Courier New', Courier, monospace; color: var(--footer-text); font-size: 0.95rem; letter-spacing: 0.5px; }
+        
+        .scroll-top-btn { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; background: #0f172a; border: 1.5px solid #38bdf8; color: #38bdf8; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 999; }
+        .scroll-top-btn:hover { background: #38bdf8; color: #0f172a; transform: translateY(-4px); }
+
+        @media (max-width: 768px) {
+            navbar { padding: 15px 20px; }
+            .menu-toggle { display: flex; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--nav-bg); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--card-border); gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-options-grid { grid-template-columns: 1fr 1fr; }
+            .card-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .scroll-top-btn { bottom: 20px; right: 20px; width: 42px; height: 42px; }
+        }
+    </style>
+</head>
+<body id="top">
+
+<!-- Navigation Header -->
+<navbar>
+    <a href="#" class="logo">Gautam Marathe<span>.</span></a>
+    
+    <div class="nav-right">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light Mode">
+            <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </button>
+
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Open Main Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
+            <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
+            <li><a href="#education" onclick="toggleMenu()">Education</a></li>
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+        </ul>
+    </div>
+</navbar>
+
+<header>
+    <h1>Gautam Marathe</h1>
+    <h2>Automation Test Engineer | Playwright (JS/TS) Specialist</h2>
+    
+    <div class="cta-buttons">
+        <a href="#experience" class="btn-action">
+            See my work
+        </a>
+        <a href="Gautam-Marathe-Resume.pdf" download="Gautam-Marathe-Resume.pdf" class="btn-action">
+            <i class="fa-solid fa-file-arrow-down"></i> Resume
+        </a>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- About Me Section -->
+    <div class="section-title-wrapper"><div id="about" class="section-title">About Me.</div></div>
+    <div class="about-card">
+        <p class="about-text">
+            Hello! I’m <span class="highlight">Gautam Marathe</span> — a dedicated Automation Test Engineer driven by a passion for delivering flawless, enterprise-grade software releases. With over <strong>3+ years of core QA experience</strong>, I specialize in architecting scalable, high-performance Page Object Model (POM) automation frameworks from the ground up using <span class="highlight">Playwright (JavaScript & TypeScript)</span>.
+        </p>
+        <p class="about-text">
+            I bridge the gap between fast-paced development and uncompromised software quality. By transforming complex manual workflows into robust automated regression suites, I help teams accelerate release cycles while ensuring maximum test reliability.
+        </p>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="section-title-wrapper"><div id="skills" class="section-title">Technical Skills</div></div>
+    <div class="skills-grid">
+        <div class="skill-card"><i class="devicon-javascript-plain colored"></i><span>JavaScript</span></div>
+        <div class="skill-card"><i class="devicon-typescript-plain colored"></i><span>TypeScript</span></div>
+        <div class="skill-card"><i class="fa-solid fa-masks-theater" style="color: #2e1065;"></i><span>Playwright</span></div>
+        <div class="skill-card"><i class="devicon-git-plain colored"></i><span>Git & GitHub</span></div>
+        <div class="skill-card"><i class="devicon-jira-plain colored"></i><span>JIRA</span></div>
+        <div class="skill-card"><i class="devicon-vscode-plain colored"></i><span>VS Code</span></div>
+        <div class="skill-card"><i class="fa-solid fa-paper-plane" style="color: #FF6C37;"></i><span>Postman</span></div>
+        <div class="skill-card"><i class="devicon-github-original colored"></i><span>Cursor / Copilot</span></div>
+        <div class="skill-card"><i class="devicon-cucumber-plain colored"></i><span>Cucumber</span></div>
+        <div class="skill-card"><i class="devicon-jenkins-line colored"></i><span>Jenkins</span></div>
+        <div class="skill-card"><i class="fa-solid fa-square-poll-vertical" style="color: #00aeef;"></i><span>Bitrix24</span></div>
+        <div class="skill-card"><i class="fa-solid fa-bug" style="color: #d97706;"></i><span>Bugzilla</span></div>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="section-title-wrapper"><div id="experience" class="section-title">Work Experience</div></div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Automation Test Engineer — Project CLMS</h3>
+            <div class="company-logo-badge">
+                <img src="./emsphere-logo-company.gif" alt="Emsphere Technologies" onerror="this.style.display='none'; this.parentNode.innerText='Emsphere Technologies';">
+            </div>
+        </div>
+        <div class="company"><a href="https://www.emsphere.com/" target="_blank">Emsphere Technologies</a> | Jun 2026 – Present</div>
+        <ul>
+            <li>Architected and initialized a scalable end-to-end testing framework from scratch using Playwright (JavaScript/TypeScript) for Contract Labour Management System (CLMS).</li>
+            <li>Streamlined workforce operations by developing automated workflows for Shift Management, Overtime Calculation, and Real-Time Compliance engines.</li>
+            <li>Automated high-risk modules including Wages & Payroll computations (Basic wages, OT payouts, PF/ESIC statutory deductions).</li>
+            <li>Integrated Cursor AI and GitHub Copilot to accelerate test script generation by 30% while expanding edge-case coverage.</li>
+            <li>Collaborated in Agile sprints and integrated automated test scripts into CI/CD build pipelines.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Automation Test Engineer — Project Cilory</h3>
+            <div class="company-logo-badge">
+                <img src="./Digital-Partners-logo.png" alt="Digital Partners" onerror="this.style.display='none'; this.parentNode.innerText='Digital Partners';">
+            </div>
+        </div>
+        <div class="company"><a href="https://www.digitalpartners.in/" target="_blank">Digital Partners IT Solution Pvt Ltd</a> | Sep 2023 – May 2026</div>
+        <ul>
+            <li>Engineered manual and automated testing strategies for <a href="https://www.cilory.com/" target="_blank">Cilory.com</a> (e-commerce platform for Indian ethnic wear).</li>
+            <li>Verified integration of complex Virtual Try-On feature and end-to-end user/admin workflows.</li>
+            <li>Performed Requirement Analysis and Test Case Design ensuring a 100% Requirement Traceability Matrix (RTM).</li>
+            <li>Achieved a 20% increase in execution efficiency by maintaining scalable Playwright (POM) regression suites.</li>
+            <li>Managed complete Defect Life Cycle in JIRA and participated actively in daily Agile ceremonies.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3>SDET Engineer — Project India East West</h3>
+            <div class="company-logo-badge">
+                <img src="./Digital-Partners-logo.png" alt="Digital Partners" onerror="this.style.display='none'; this.parentNode.innerText='Digital Partners';">
+            </div>
+        </div>
+        <div class="company">
+            <a href="https://www.eastwestbooking.net/m/#/tabs/home" target="_blank">Project India East West</a> | <a href="https://www.digitalpartners.in/" target="_blank">Digital Partners IT Solution Pvt Ltd</a> | Jan 2023 – Aug 2023
+        </div>
+        <ul>
+            <li>Tested online bus ticket booking and tracking workflows with LazyPay ("Pay Later") and Razorpay integrations.</li>
+            <li>Validated "Pay Later" API features via Postman, ensuring correct request-response cycles, authentication, and security.</li>
+            <li>Executed Microservices Testing to guarantee data integrity across booking, payment, refund, and driver management modules.</li>
+            <li>Implemented a robust Playwright (JS) POM framework for end-to-end regression retesting and stable releases in JIRA.</li>
+        </ul>
+    </div>
+
+    <!-- Education Section -->
+    <div class="section-title-wrapper"><div id="education" class="section-title">Education</div></div>
+    <div class="card">
+        <h3>Bachelor of Engineering: Information and Technology (IT)</h3>
+        <p style="color: var(--subheading-color);">Anantrao Pawar College of Engineering and Research, Pune (2022)</p>
+        <p style="color: var(--primary-color); font-weight: 700; margin-top: 5px;">CGPA: 9.18</p>
+    </div>
+
+    <!-- Get In Touch -->
+    <div class="get-in-touch-box">
+        <div class="subtitle">What's Next?</div>
+        <h3>Get In Touch</h3>
+        <p>Open to Automation Test Engineer roles, SDET collaborations, and enterprise software QA projects. My inbox is always open!</p>
+        <button class="say-hello-btn" onclick="openModal()">Say Hello</button>
+    </div>
+
+    <!-- Connect With Me -->
+    <div class="section-title-wrapper"><div id="contact" class="section-title">Connect With Me</div></div>
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h3>Let's discuss opportunities!</h3>
+            <p>I am open to full-time engineering positions or collaborative automation projects. Feel free to shoot me a message!</p>
+            
+            <div class="info-card">
+                <i class="fa-solid fa-envelope"></i>
+                <div class="info-card-text">
+                    <p>Email Address</p>
+                    <h5>gautammarathe15@gmail.com</h5>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-phone"></i>
+                <div class="info-card-text">
+                    <p>Phone Number</p>
+                    <h5>+91 9021742100</h5>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="info-card-text">
+                    <p>Location</p>
+                    <h5>Pune, Maharashtra, India</h5>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+            <form class="contact-form-ui" action="https://formspree.io/f/mjyvkvwo" method="POST">
+                <div class="form-row">
+                    <div class="form-group-ui">
+                        <label>YOUR NAME</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group-ui">
+                        <label>EMAIL ADDRESS</label>
+                        <input type="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group-ui">
+                    <label>SUBJECT</label>
+                    <input type="text" name="subject" placeholder="Job Opportunity / Automation Project" required>
+                </div>
+
+                <div class="form-group-ui">
+                    <label>MESSAGE</label>
+                    <textarea name="message" rows="4" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">
+                    <i class="fa-solid fa-paper-plane"></i> SEND MESSAGE
+                </button>
+            </form>
+
+            <div class="follow-inside-box">
+                <h4>Follow Me</h4>
+                <div class="follow-container">
+                    <a href="https://linkedin.com/in/gautam-marathe-" target="_blank" class="social-btn btn-linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/919021742100" target="_blank" class="social-btn btn-whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://instagram.com" target="_blank" class="social-btn btn-instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <span class="footer-text">Designed & built by Gautam Marathe · © 2026</span>
+    </div>
+</footer>
+
+<a href="#top" class="scroll-top-btn" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+<div class="modal-overlay" id="contact-modal">
+    <div class="modal-card">
+        <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        <h4>How would you like to connect?</h4>
+        <p>Select your preferred platform to reach out to me directly:</p>
+
+        <div class="contact-options-grid">
+            <a href="mailto:gautammarathe15@gmail.com" class="contact-opt-btn opt-email" target="_blank">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Email</span>
+            </a>
+            <a href="https://wa.me/919021742100" class="contact-opt-btn opt-whatsapp" target="_blank">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="https://linkedin.com/in/gautam-marathe-" class="contact-opt-btn opt-linkedin" target="_blank">
+                <i class="fa-brands fa-linkedin-in"></i>
+                <span>LinkedIn</span>
+            </a>
+            <a href="tel:+919021742100" class="contact-opt-btn opt-phone">
+                <i class="fa-solid fa-phone"></i>
+                <span>Direct Call</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    const contactModal = document.getElementById('contact-modal');
+
+    themeToggle.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeIcon.className = 'fa-solid fa-moon';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.className = 'fa-solid fa-sun';
+        }
+    });
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+
+    function toggleMenu() {
+        if (window.innerWidth <= 768) {
+            navLinks.classList.remove('active');
+        }
+    }
+
+    function openModal() {
+        contactModal.classList.add('active');
+    }
+
+    function closeModal() {
+        contactModal.classList.remove('active');
+    }
+
+    window.addEventListener('click', (e) => {
+        if (e.target === contactModal) {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
