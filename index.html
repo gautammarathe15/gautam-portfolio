@@ -6,7 +6,7 @@
     <title>Gautam Marathe | Automation Test Engineer Portfolio</title>
     <!-- FontAwesome Icons & Devicons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
             --bg-color: #fcfbf7;
@@ -47,7 +47,7 @@
         body { background-color: var(--bg-color); color: var(--text-color); line-height: 1.7; position: relative; }
         
         /* Navigation Bar */
-        navbar { background: var(--nav-bg); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        nav { background: var(--nav-bg); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
         .logo { font-size: 1.4rem; font-weight: 800; color: var(--heading-color); text-decoration: none; }
         .logo span { color: var(--primary-color); }
         
@@ -99,16 +99,17 @@
         .skill-card i { font-size: 2.4rem; display: block; margin-bottom: 8px; }
         .skill-card span { font-size: 0.9rem; color: var(--text-color); font-weight: 600; }
 
-        /* Experience Cards */
+        /* Experience Cards & Double Logos */
         .card { background: var(--card-bg); padding: 25px; border-radius: 12px; margin-bottom: 22px; border: 1px solid var(--card-border); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 8px; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 8px; }
         .card h3 { color: var(--heading-color); font-size: 1.25rem; font-weight: 700; }
         
+        .company-logo-group { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
         .company-logo-badge { background: #ffffff; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #0f172a; box-shadow: 0 2px 4px rgba(0,0,0,0.02); min-height: 38px; }
         .company-logo-badge img { max-height: 28px; width: auto; object-fit: contain; }
 
         .card .company { color: var(--primary-color); font-size: 0.95rem; margin-bottom: 12px; font-weight: 600; }
-        .card .company a { color: var(--primary-color); text-decoration: none; }
+        .card .company a { color: var(--primary-color); text-decoration: underline; }
         ul { margin-left: 20px; color: var(--subheading-color); }
         li { margin-bottom: 8px; }
 
@@ -149,14 +150,17 @@
         .info-card-text p { font-size: 0.8rem; color: #94a3b8; }
         .info-card-text h5 { font-size: 0.95rem; color: #f8fafc; font-weight: 600; }
 
-        .follow-inside-box { margin-top: 25px; padding-top: 20px; border-top: 1px solid #334155; }
-        .follow-inside-box h4 { color: #f8fafc; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; }
+        /* Follow Me & Easy Connect Row */
+        .bottom-connect-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 25px; padding-top: 20px; border-top: 1px solid #334155; }
+        .follow-inside-box h4, .easy-connect-box h4 { color: #f8fafc; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; }
         .follow-container { display: flex; gap: 15px; align-items: center; }
         .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; text-decoration: none; font-size: 1.4rem; color: #ffffff; transition: 0.3s; }
         .btn-linkedin { background: #0a66c2; }
         .btn-whatsapp { background: #25d366; }
         .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-        .social-btn:hover { transform: translateY(-5px); }
+        .btn-mail { background: #ea4335; }
+        .btn-call { background: #34a853; }
+        .social-btn:hover { transform: translateY(-5px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
 
         .contact-form-ui { display: flex; flex-direction: column; gap: 15px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
@@ -174,14 +178,16 @@
         .scroll-top-btn:hover { background: #38bdf8; color: #0f172a; transform: translateY(-4px); }
 
         @media (max-width: 768px) {
-            navbar { padding: 15px 20px; }
+            nav { padding: 15px 20px; }
             .menu-toggle { display: flex; }
             .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--nav-bg); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--card-border); gap: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
             .nav-links.active { display: flex; }
             .contact-wrapper { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
             .contact-options-grid { grid-template-columns: 1fr 1fr; }
-            .card-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+            .card-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .company-logo-group { align-items: flex-start; }
+            .bottom-connect-row { flex-direction: column; align-items: flex-start; gap: 20px; }
             .scroll-top-btn { bottom: 20px; right: 20px; width: 42px; height: 42px; }
         }
     </style>
@@ -189,15 +195,15 @@
 <body id="top">
 
 <!-- Navigation Header -->
-<navbar>
+<nav>
     <a href="#" class="logo">Gautam Marathe<span>.</span></a>
     
     <div class="nav-right">
-        <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light Mode">
+        <button class="icon-btn" id="theme-toggle" title="Toggle Dark/Light Mode" type="button">
             <i class="fa-solid fa-sun" id="theme-icon"></i>
         </button>
 
-        <button class="icon-btn menu-toggle" id="menu-toggle" title="Open Main Menu">
+        <button class="icon-btn menu-toggle" id="menu-toggle" title="Open Main Menu" type="button">
             <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -209,7 +215,7 @@
             <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
         </ul>
     </div>
-</navbar>
+</nav>
 
 <header>
     <h1>Gautam Marathe</h1>
@@ -262,7 +268,7 @@
         <div class="card-header">
             <h3>Automation Test Engineer — Project CLMS</h3>
             <div class="company-logo-badge">
-                <img src="./emsphere-logo-company.gif" alt="Emsphere Technologies" onerror="this.style.display='none'; this.parentNode.innerText='Emsphere Technologies';">
+                <img src="./emsphere-logo-company.gif" alt="Emsphere Technologies" onerror="this.outerHTML='<span>Emsphere Technologies</span>';">
             </div>
         </div>
         <div class="company"><a href="https://www.emsphere.com/" target="_blank">Emsphere Technologies</a> | Jun 2026 – Present</div>
@@ -278,11 +284,18 @@
     <div class="card">
         <div class="card-header">
             <h3>Automation Test Engineer — Project Cilory</h3>
-            <div class="company-logo-badge">
-                <img src="./Digital-Partners-logo.png" alt="Digital Partners" onerror="this.style.display='none'; this.parentNode.innerText='Digital Partners';">
+            <div class="company-logo-group">
+                <div class="company-logo-badge">
+                    <img src="./Digital-Partners-logo.png" alt="Digital Partners" onerror="this.outerHTML='<span>Digital Partners</span>';">
+                </div>
+                <div class="company-logo-badge">
+                    <img src="./cilory-logo.png" alt="Cilory" onerror="this.outerHTML='<span>Cilory</span>';">
+                </div>
             </div>
         </div>
-        <div class="company"><a href="https://www.digitalpartners.in/" target="_blank">Digital Partners IT Solution Pvt Ltd</a> | Sep 2023 – May 2026</div>
+        <div class="company">
+            <a href="https://www.cilory.com/" target="_blank" rel="noopener noreferrer">Project Cilory</a> | Digital Partners IT Solution Pvt Ltd | Sep 2023 – May 2026
+        </div>
         <ul>
             <li>Engineered manual and automated testing strategies for <a href="https://www.cilory.com/" target="_blank">Cilory.com</a> (e-commerce platform for Indian ethnic wear).</li>
             <li>Verified integration of complex Virtual Try-On feature and end-to-end user/admin workflows.</li>
@@ -295,12 +308,17 @@
     <div class="card">
         <div class="card-header">
             <h3>SDET Engineer — Project India East West</h3>
-            <div class="company-logo-badge">
-                <img src="./Digital-Partners-logo.png" alt="Digital Partners" onerror="this.style.display='none'; this.parentNode.innerText='Digital Partners';">
+            <div class="company-logo-group">
+                <div class="company-logo-badge">
+                    <img src="./Digital-Partners-logo.png" alt="Digital Partners" onerror="this.outerHTML='<span>Digital Partners</span>';">
+                </div>
+                <div class="company-logo-badge">
+                    <img src="./east-west-logo.png" alt="East West" onerror="this.outerHTML='<span>East West</span>';">
+                </div>
             </div>
         </div>
         <div class="company">
-            <a href="https://www.eastwestbooking.net/m/#/tabs/home" target="_blank">Project India East West</a> | <a href="https://www.digitalpartners.in/" target="_blank">Digital Partners IT Solution Pvt Ltd</a> | Jan 2023 – Aug 2023
+            <a href="https://www.eastwestbooking.net/m/#/tabs/home" target="_blank">Project India East West</a> | Digital Partners IT Solution Pvt Ltd | Jan 2023 – Aug 2023
         </div>
         <ul>
             <li>Tested online bus ticket booking and tracking workflows with LazyPay ("Pay Later") and Razorpay integrations.</li>
@@ -323,7 +341,7 @@
         <div class="subtitle">What's Next?</div>
         <h3>Get In Touch</h3>
         <p>Open to Automation Test Engineer roles, SDET collaborations, and enterprise software QA projects. My inbox is always open!</p>
-        <button class="say-hello-btn" onclick="openModal()">Say Hello</button>
+        <button class="say-hello-btn" onclick="openModal()" type="button">Say Hello</button>
     </div>
 
     <!-- Connect With Me -->
@@ -386,12 +404,22 @@
                 </button>
             </form>
 
-            <div class="follow-inside-box">
-                <h4>Follow Me</h4>
-                <div class="follow-container">
-                    <a href="https://linkedin.com/in/gautam-marathe-" target="_blank" class="social-btn btn-linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://wa.me/919021742100" target="_blank" class="social-btn btn-whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="https://instagram.com" target="_blank" class="social-btn btn-instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <div class="bottom-connect-row">
+                <div class="follow-inside-box">
+                    <h4>Follow Me</h4>
+                    <div class="follow-container">
+                        <a href="https://linkedin.com/in/gautam-marathe-" target="_blank" class="social-btn btn-linkedin" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://wa.me/919021742100" target="_blank" class="social-btn btn-whatsapp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn btn-instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="easy-connect-box">
+                    <h4>Easy Connect</h4>
+                    <div class="follow-container">
+                        <a href="mailto:gautammarathe15@gmail.com" class="social-btn btn-mail" title="Send Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="tel:+919021742100" class="social-btn btn-call" title="Direct Call"><i class="fa-solid fa-phone"></i></a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -411,7 +439,7 @@
 
 <div class="modal-overlay" id="contact-modal">
     <div class="modal-card">
-        <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="close-modal" onclick="closeModal()" type="button"><i class="fa-solid fa-xmark"></i></button>
         <h4>How would you like to connect?</h4>
         <p>Select your preferred platform to reach out to me directly:</p>
 
@@ -437,42 +465,51 @@
 </div>
 
 <script>
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    const menuToggle = document.getElementById('menu-toggle');
-    const navLinks = document.getElementById('nav-links');
-    const contactModal = document.getElementById('contact-modal');
+    document.addEventListener('DOMContentLoaded', function() {
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
 
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        if (currentTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'light');
-            themeIcon.className = 'fa-solid fa-moon';
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            themeIcon.className = 'fa-solid fa-sun';
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                if (currentTheme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    themeIcon.className = 'fa-solid fa-moon';
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    themeIcon.className = 'fa-solid fa-sun';
+                }
+            });
+        }
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
         }
     });
 
-    menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-
     function toggleMenu() {
-        if (window.innerWidth <= 768) {
+        const navLinks = document.getElementById('nav-links');
+        if (window.innerWidth <= 768 && navLinks) {
             navLinks.classList.remove('active');
         }
     }
 
     function openModal() {
-        contactModal.classList.add('active');
+        const contactModal = document.getElementById('contact-modal');
+        if (contactModal) contactModal.classList.add('active');
     }
 
     function closeModal() {
-        contactModal.classList.remove('active');
+        const contactModal = document.getElementById('contact-modal');
+        if (contactModal) contactModal.classList.remove('active');
     }
 
     window.addEventListener('click', (e) => {
+        const contactModal = document.getElementById('contact-modal');
         if (e.target === contactModal) {
             closeModal();
         }
